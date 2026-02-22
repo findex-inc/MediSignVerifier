@@ -1,4 +1,6 @@
-﻿using System.Linq;
+using System;
+using System.Linq;
+using NLog;
 using SignatureVerifier.Data;
 using SignatureVerifier.Data.BouncyCastle;
 using SignatureVerifier.Reports.BouncyCastle;
@@ -7,6 +9,8 @@ namespace SignatureVerifier.Reports.Reporters
 {
 	internal class SignatureTimeStampReporter
 	{
+		private static readonly ILogger _logger = LogManager.GetCurrentClassLogger();
+
 		private readonly ReportConfig _config;
 
 		public SignatureTimeStampReporter(ReportConfig config)
@@ -41,8 +45,10 @@ namespace SignatureVerifier.Reports.Reporters
 						?? new[] { tsaCert?.Value?.ToX509CertificateOrDefault()?.ToCertificateInfo(tsaCert?.Source, validDate) }
 						; //既にUTCになっている
 				}
-				catch {
+				catch (Exception ex) {
 					//レポート作成でパス検証エラーが出るが、既に検証を通しているので無視。
+					_logger.Warn(ex, "署名タイムスタンプの証明書情報の取得に失敗しました。");
+					certificates = certificates ?? Array.Empty<ICertificateInfo>();
 				}
 				certInfo = TsaCertificateInfo.Create(timeStampData, certificates);
 			}

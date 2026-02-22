@@ -55,11 +55,14 @@ namespace SignatureVerifier
 			//構造検証
 			var structureVerifier = doc.CreateStructureVerifier(_config);
 			structureVerifier.VerifiedEvent += OnVerifiedEvent;
-
-			var structureVerified = structureVerifier.Verify(doc);
-			verifyResults.Add(structureVerified);
-
-			structureVerifier.VerifiedEvent -= OnVerifiedEvent;
+			VerificationResult structureVerified;
+			try {
+				structureVerified = structureVerifier.Verify(doc);
+				verifyResults.Add(structureVerified);
+			}
+			finally {
+				structureVerifier.VerifiedEvent -= OnVerifiedEvent;
+			}
 			if (structureVerified.Status != VerificationStatus.VALID) {
 
 				return new SignatureVerificationResult(VerificationStatus.INVALID, verifyResults);

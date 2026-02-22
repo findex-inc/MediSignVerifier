@@ -48,7 +48,7 @@ namespace EPDVerifyCmd
 			builder.Append($", {nameof(VerificationTime)} = \"{VerificationTime}\"");
 			builder.Append($", {nameof(Quiet)} = {Quiet}");
 			builder.Append($", {nameof(FormatRequired)} = {FormatRequired}");
-			builder.Append($", {nameof(ReportTypes)} = \"{string.Join(",", ReportTypes)}\"");
+			builder.Append($", {nameof(ReportTypes)} = \"{string.Join(",", ReportTypes ?? Array.Empty<ReportType>())}\"");
 			builder.Append($", {nameof(ConsoleType)} = \"{ConsoleType}\"");
 			builder.Append($", {nameof(HPKIValidationEnabled)} = \"{HPKIValidationEnabled}\"");
 			builder.Append('}');

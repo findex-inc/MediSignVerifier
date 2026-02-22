@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(wc:*)",
+      "Bash(git fetch:*)",
+      "Bash(pwsh -File:*)",
+      "Bash(grep:*)",
+      "Bash(xargs:*)",
+      "Bash(find:*)",
+      "WebSearch",
+      "Bash(uvx:*)",
+      "Bash(npx:*)",
+      "Bash(claude mcp add:*)",
+      "Bash(dotnet test:*)",
+      "Bash(dotnet build:*)"
+    ]
+  }
+}

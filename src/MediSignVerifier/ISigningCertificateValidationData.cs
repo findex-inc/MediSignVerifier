@@ -1,4 +1,5 @@
-﻿using SignatureVerifier.Data;
+﻿using System;
+using SignatureVerifier.Data;
 
 namespace SignatureVerifier
 {
@@ -13,6 +14,7 @@ namespace SignatureVerifier
 		/// <remarks>
 		/// <p>XAdESの場合には "KeyInfo" / "SigningCertificate" / "SigningCertificateV2" </p>.
 		/// </remarks>
+		[Obsolete("次のメジャーバージョンで削除予定")]
 		string Referenced { get; }
 
 		/// <summary>

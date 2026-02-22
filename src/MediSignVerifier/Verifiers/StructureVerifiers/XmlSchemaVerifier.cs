@@ -44,16 +44,20 @@ namespace SignatureVerifier.Verifiers.StructureVerifiers
 
 		private void VerifySchema(XmlDocument doc, DocumentType _)
 		{
-			try {
+		try {
 				var schemaSet = new XmlSchemaSet();
 
-				var schemaSig = XmlSchema.Read(new XmlTextReader(new StringReader(MediSignVerifier.Properties.Resources.xmldsig_core_schema)), null);
-				var schema132 = XmlSchema.Read(new XmlTextReader(new StringReader(MediSignVerifier.Properties.Resources.XAdES01903v132_201601)), null);
-				var schema141 = XmlSchema.Read(new XmlTextReader(new StringReader(MediSignVerifier.Properties.Resources.XAdES01903v141_201601)), null);
+				using (var readerSig = new XmlTextReader(new StringReader(MediSignVerifier.Properties.Resources.xmldsig_core_schema)))
+				using (var reader132 = new XmlTextReader(new StringReader(MediSignVerifier.Properties.Resources.XAdES01903v132_201601)))
+				using (var reader141 = new XmlTextReader(new StringReader(MediSignVerifier.Properties.Resources.XAdES01903v141_201601))) {
+					var schemaSig = XmlSchema.Read(readerSig, null);
+					var schema132 = XmlSchema.Read(reader132, null);
+					var schema141 = XmlSchema.Read(reader141, null);
 
-				schemaSet.Add(schemaSig);
-				schemaSet.Add(schema132);
-				schemaSet.Add(schema141);
+					schemaSet.Add(schemaSig);
+					schemaSet.Add(schema132);
+					schemaSet.Add(schema141);
+				}
 
 #if NET462_OR_GREATER
 				RemoveUnnecessarySchemas(schemaSet);
@@ -71,7 +75,7 @@ namespace SignatureVerifier.Verifiers.StructureVerifiers
 				settings.ValidationEventHandler += ValidationEventHandler;
 				settings.Schemas = schemaSet;
 
-				var xmlReader = new XmlTextReader(new StringReader(doc.OuterXml));
+				using (var xmlReader = new XmlTextReader(new StringReader(doc.OuterXml)))
 				using (var reader = XmlReader.Create(xmlReader, settings)) {
 					while (reader.Read()) ;
 				}

@@ -55,6 +55,11 @@ namespace SignatureVerifier.Verifiers
 			_logger.Trace($"\"{signature.SourceType}\"の参照データの検証を開始します。: ESLevel=\"{signature.ESLevel}\"");
 
 			try {
+				if (!signature.ReferenceValidationData.Any()) {
+					DoPostVerification(VerificationStatus.INDETERMINATE, signature.SourceType, -1, "Reference要素", "", "参照データが見つかりません。");
+					return;
+				}
+
 				foreach (var reference in signature.ReferenceValidationData) {
 
 					//ダイジェスト
@@ -81,17 +86,16 @@ namespace SignatureVerifier.Verifiers
 			string message = null;
 
 			if (data.ConvertError == null) {
-				try {
+				if (data.DigestValue == null || data.CalculatedValue == null) {
+					status = VerificationStatus.INVALID;
+					message = "DigestValueのデコードに失敗しました。";
+				}
+				else {
 					var result = data.DigestValue.SequenceEqual(data.CalculatedValue);
 					if (!result) {
 						status = VerificationStatus.INVALID;
 						message = "計算したハッシュ値とDigestValueの値が一致しません。";
 					}
-				}
-				catch (ArgumentNullException ex) {
-					_logger.Error(ex);
-					status = VerificationStatus.INVALID;
-					message = ex.Message;
 				}
 			}
 			else {

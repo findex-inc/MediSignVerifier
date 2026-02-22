@@ -84,6 +84,13 @@ namespace SignatureVerifier.Verifiers
 
 			if (data.ConvertError == null) {
 				try {
+					if (data.TargetValue == null) {
+						status = VerificationStatus.INVALID;
+						message = "TargetValueが見つかりません。";
+						DoPostVerification(status, sigType, itemName, data.Id, message);
+						return;
+					}
+
 					//署名者証明書の公開鍵を取り出し
 					var certificate = new X509Certificate(sigCert);
 					var publicKey = certificate.GetPublicKey();

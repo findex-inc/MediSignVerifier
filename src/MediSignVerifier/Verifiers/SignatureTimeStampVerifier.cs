@@ -118,12 +118,12 @@ namespace SignatureVerifier.Verifiers
 					DoPostVerification(error.Status, signature.SourceType, error.ItemName, id, error.Message);
 				}
 
-				//タイムスタンプトークンの検証が成功
-				if (!errors.Any(m => m.ItemName != TimeStampItemNames.MessageImprint)) {
+				//タイムスタンプトークンの検証が成功（MessageImprint以外のエラーがない場合）
+				if (!errors.Any() || errors.All(m => m.ItemName == TimeStampItemNames.MessageImprint)) {
 					DoPostVerification(VerificationStatus.VALID, signature.SourceType, TimeStampItemNames.Token, id, null);
 				}
 
-				//MessageImprintの検証が成功
+				//MessageImprintの検証が成功（MessageImprintのエラーがない場合）
 				if (!errors.Any(m => m.ItemName == TimeStampItemNames.MessageImprint)) {
 					DoPostVerification(VerificationStatus.VALID, signature.SourceType, TimeStampItemNames.MessageImprint, id, null);
 				}

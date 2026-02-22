@@ -6,7 +6,7 @@ using Resources = MediSignVerifier.Tests.Properties.Resources;
 
 namespace SignatureVerifier.Verifiers
 {
-	public class ArchiveTimeStampVerifierTests
+	public partial class ArchiveTimeStampVerifierTests
 	{
 		[Test(Description = "(調剤)5.6.3 アーカイブタイムスタンプの検証要件 - MessageImprint値 - VALID")]
 		public void VerifyDispensingArchiveTimeStampFromXml()

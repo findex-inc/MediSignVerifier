@@ -20,6 +20,7 @@ namespace SignatureVerifier.Data.XAdES
 		}
 
 
+		[System.Obsolete("次のメジャーバージョンで削除予定")]
 		public string Referenced => _keyInfo?.LocalName;
 
 

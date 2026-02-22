@@ -163,6 +163,11 @@ namespace SignatureVerifier.Verifiers
 			var sourceType = signature.SourceType;
 			var signedCert = signature.SigningCertificateValidationData;
 
+			if (signedCert.Certificate?.Value == null) {
+				return CreateResultItem(VerificationStatus.INVALID, sourceType, itemName, null,
+					"署名者証明書の実体が見つかりません。");
+			}
+
 			var cert = signedCert.Certificate.Value.ToX509Certificate();
 
 			if (signedCert.IssuerSerial != null) {

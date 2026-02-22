@@ -20,6 +20,7 @@ namespace SignatureVerifier.Data.XAdES
 		}
 
 
+		[System.Obsolete("次のメジャーバージョンで削除予定")]
 		public string Referenced => _signingCertificate?.LocalName;
 
 
@@ -59,14 +60,15 @@ namespace SignatureVerifier.Data.XAdES
 								found.Certificate.GetEncoded());
 						}
 
-						// For verification of matching serial number.
+						// フォールバック検索: IssuerDN（順序不問）+ SerialNumber の一致で検索
 						var sameIssuer = _properties.GetCertificateValuesNodes(_nsManager)
 							.Select((x, i) => new
 							{
 								Certificate = x.InnerText?.ToBytes()?.ToX509CertificateOrDefault(),
 								Index = i
 							})
-							.FirstOrDefault(x => x.Certificate.IssuerDN.Equivalent(issuer, inOrder: false));
+							.FirstOrDefault(x => x.Certificate.IssuerDN.Equivalent(issuer, inOrder: false) &&
+								serial != null && x.Certificate.SerialNumber.Equals(serial));
 
 						if (sameIssuer != null) {
 

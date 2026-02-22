@@ -6,8 +6,8 @@
 
     <!--以下、nuget管理用-->
     <Id>SignatureVerifier</Id>
-    <Version>0.9.6</Version>
-    <ReleaseNotes>JSONレポート出力時に日本語がUNICODEエスケープ文字になる問題に対応。</ReleaseNotes>
+    <Version>0.9.7</Version>
+    <ReleaseNotes>コードベース品質改善：タイムスタンプ検証ロジックの可読性向上、null安全性の強化、リソースリーク修正、CLI堅牢性向上、レポーターのエラーハンドリング改善。</ReleaseNotes>
     <Company>FINDEX Inc.</Company>
     <Authors>FINDEX Inc.</Authors>
     <Owners>FINDEX Inc.</Owners>

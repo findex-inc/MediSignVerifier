@@ -28,7 +28,7 @@ namespace EPDVerifyCmd
 
 			var vconfig = new VerificationConfig()
 			{
-				HPKIValidationEnabled = options.HPKIValidationEnabled!.Value,
+				HPKIValidationEnabled = options.HPKIValidationEnabled ?? true,
 			};
 			var result = VerifyDocument(options, vconfig, doc);
 
@@ -93,7 +93,7 @@ namespace EPDVerifyCmd
 					_logger.Trace($"created \"{dir}\"");
 				}
 
-				if (options.ReportTypes.Any()) {
+				if (options.ReportTypes?.Any() ?? false) {
 
 					if (options.ReportTypes.Contains(Options.ReportType.Summary)) {
 

@@ -66,7 +66,7 @@ namespace SignatureVerifier.Reports
 			get
 			{
 				//同値の場合は出力しない
-				return DigestValue != CalculatedValue ? CalculatedValue : null;
+				return !string.Equals(DigestValue, CalculatedValue) ? CalculatedValue : null;
 			}
 		}
 

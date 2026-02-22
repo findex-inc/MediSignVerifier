@@ -146,6 +146,11 @@ namespace SignatureVerifier.Verifiers.StructureVerifiers
 			var status = VerificationStatus.VALID;
 
 			var nodeProperties = signatureNode.SelectSingleNode("xs:Object/xa:QualifyingProperties/xa:SignedProperties", _nsManager);
+			if (nodeProperties == null) {
+				status = VerificationStatus.INVALID;
+				DoPostVerification(status, sourceType, itemName, "SignedProperties要素が見つかりません。");
+				return;
+			}
 			var nodePropertiesId = nodeProperties.GetId()?.Insert(0, "#");
 			var nodeReferenceList = signatureNode.SelectNodes("xs:SignedInfo/xs:Reference", _nsManager);
 			foreach (XmlElement nodeReference in nodeReferenceList) {

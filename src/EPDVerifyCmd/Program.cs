@@ -79,6 +79,11 @@ namespace EPDVerifyCmd
 					_logger.Error(message);
 				}
 
+				// パースエラー時にヘルプテキストを表示（--help/--version は CommandLineParser が自動処理済み）
+				if (!errs.Any(e => e is HelpRequestedError or VersionRequestedError)) {
+					var helpText = HelpText.AutoBuild(parseResult);
+					Console.Error.WriteLine(helpText);
+				}
 			});
 
 			return options;
